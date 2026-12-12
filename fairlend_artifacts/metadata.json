@@ -1,0 +1,16 @@
+{
+    "project": "FAIRLEND AI",
+    "models": {
+        "Model A": {
+            "type": "Calibrated LightGBM",
+            "threshold": 0.16,
+            "features": 118
+        },
+        "Model C": {
+            "type": "Calibrated LightGBM",
+            "threshold": 0.16,
+            "features": 114
+        }
+    },
+    "decision_note": "Risk predictions are not automatic loan approval decisions."
+}

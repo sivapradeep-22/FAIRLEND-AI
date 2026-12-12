@@ -1,0 +1,17 @@
+# Python environments
+.venv/
+.venv-py314-backup/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Restricted evaluation labels
+FAIRLEND_DEMO_DATA/demo_evaluation_labels.csv
+
+# Local secrets
+.env
+
+# OS files
+.DS_Store
+Thumbs.db

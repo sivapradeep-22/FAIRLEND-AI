@@ -1,0 +1,1419 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FAIRLEND AI research demonstration">
+  <title>FAIRLEND AI — Design System</title>
+  <style id="shared-css">
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700&family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  color-scheme: light;
+
+  --bg: #F7F7F4;
+  --surface: #FFFFFF;
+  --raised: #FFFFFF;
+  --muted: #F0F2F5;
+  --ink: #152238;
+  --secondary: #526078;
+  --quiet: #667085;
+  --line: #E0E5EB;
+  --strong-line: #CBD3DF;
+  --accent: #315CEB;
+  --accent-hover: #2149C9;
+  --accent-soft: #EAF0FF;
+  --on-accent: #FFFFFF;
+
+  --success: #116A50;
+  --success-bg: #E3F5ED;
+  --warning: #875000;
+  --warning-bg: #FFF1D8;
+  --error: #AE3140;
+  --error-bg: #FDECEF;
+  --info: #254FBC;
+  --info-bg: #EAF0FF;
+  --neutral: #526078;
+  --neutral-bg: #EDF0F5;
+  --fairness: #7044A8;
+  --fairness-bg: #F1EAFC;
+
+  --low: var(--success);
+  --elevated: var(--warning);
+  --review: var(--warning);
+  --verified: var(--success);
+  --unverified: var(--neutral);
+  --pending: var(--info);
+
+  --chart-a: #315CEB;
+  --chart-c: #138674;
+  --chart-track: #E9EDF3;
+  --chart-grid: #DEE4ED;
+  --disabled: #69758A;
+  --disabled-bg: #E8EBF0;
+  --focus: #315CEB;
+  --overlay: rgba(10, 22, 44, .42);
+
+  --shadow-1: 0 2px 5px rgba(20, 34, 56, .035);
+  --shadow-2: 0 12px 32px rgba(20, 34, 56, .10);
+  --shadow-3: 0 28px 80px rgba(10, 24, 48, .20);
+
+  --display: 'Manrope', Arial, sans-serif;
+  --body: 'Inter', Arial, sans-serif;
+  --mono: 'JetBrains Mono', Consolas, monospace;
+
+  --fs-display: clamp(40px, 5.5vw, 78px);
+  --fs-h1: clamp(27px, 3vw, 38px);
+  --fs-h2: 23px;
+  --fs-h3: 18px;
+  --fs-h4: 15px;
+  --fs-large: 17px;
+  --fs-body: 14px;
+  --fs-small: 13px;
+  --fs-caption: 12px;
+  --fs-eyebrow: 11px;
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+  --s10: 40px;
+  --s12: 48px;
+  --s16: 64px;
+  --s20: 80px;
+
+  --r1: 4px;
+  --r2: 7px;
+  --r3: 12px;
+  --r4: 16px;
+  --pill: 999px;
+
+  --container: 1500px;
+  --reading: 760px;
+  --sidebar: 246px;
+  --rail: 76px;
+  --header: 64px;
+  --columns: 12;
+  --gutter: 24px;
+
+  --fast: 150ms;
+  --normal: 230ms;
+  --slow: 350ms;
+  --chart-time: 600ms;
+  --ease: cubic-bezier(.22,.61,.36,1);
+  --ring: 0 0 0 3px var(--accent-soft);
+
+  --z-top: 20;
+  --z-overlay: 30;
+  --z-nav: 40;
+  --z-toast: 60;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #101722;
+  --surface: #192536;
+  --raised: #202E40;
+  --muted: #202E40;
+  --ink: #F4F5F7;
+  --secondary: #BCC7D8;
+  --quiet: #A8B2C2;
+  --line: #2D3B4E;
+  --strong-line: #44546A;
+  --accent: #91AAFF;
+  --accent-hover: #AEC0FF;
+  --accent-soft: #25395D;
+  --on-accent: #101722;
+
+  --success: #78DCB1;
+  --success-bg: #163D35;
+  --warning: #F4C47D;
+  --warning-bg: #45341F;
+  --error: #FF9EA8;
+  --error-bg: #492832;
+  --info: #A9BEFF;
+  --info-bg: #25395D;
+  --neutral: #C0CBDD;
+  --neutral-bg: #2B394C;
+  --fairness: #CBAAFF;
+  --fairness-bg: #382B50;
+
+  --chart-a: #839FFF;
+  --chart-c: #55C9B2;
+  --chart-track: #2B394C;
+  --chart-grid: #34445A;
+  --disabled: #96A6BA;
+  --disabled-bg: #263548;
+  --focus: #A6B9FF;
+  --overlay: rgba(0, 6, 18, .66);
+
+  --shadow-1: 0 2px 6px rgba(0,0,0,.12);
+  --shadow-2: 0 14px 36px rgba(0,0,0,.22);
+  --shadow-3: 0 32px 90px rgba(0,0,0,.38);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: var(--fs-body)/1.6 var(--body);
+  -webkit-font-smoothing: antialiased;
+  transition: background var(--normal), color var(--normal);
+}
+button, input, select, textarea { font: inherit; }
+button, a, input, select, textarea, summary {
+  -webkit-tap-highlight-color: transparent;
+}
+button, a { touch-action: manipulation; }
+button { cursor: pointer; }
+button:disabled {
+  background: var(--disabled-bg);
+  color: var(--disabled);
+  border-color: var(--line);
+  cursor: not-allowed;
+  transform: none;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+::selection { background: var(--accent-soft); color: var(--ink); }
+
+h1,h2,h3,h4 {
+  font-family: var(--display);
+  letter-spacing: -.035em;
+  line-height: 1.25;
+  margin: 0;
+}
+h1 { font-size: var(--fs-h1); font-weight: 800; }
+h2 { font-size: var(--fs-h2); font-weight: 750; }
+h3 { font-size: var(--fs-h3); font-weight: 750; }
+h4 { font-size: var(--fs-h4); font-weight: 700; }
+p { margin: 0 0 var(--s3); }
+small,.caption { font-size: var(--fs-caption); color: var(--secondary); }
+.muted { color: var(--secondary); }
+.quiet { color: var(--quiet); }
+.accent { color: var(--accent); }
+.large { font-size: var(--fs-large); }
+.small { font-size: var(--fs-small); }
+.mono, .num, code, time {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.num { white-space: nowrap; }
+code { font-size: .91em; overflow-wrap: anywhere; }
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: var(--s5);
+  color: var(--ink);
+  background: var(--muted);
+  border-radius: var(--r2);
+  font: 12px/1.75 var(--mono);
+}
+.eyebrow {
+  font: 600 var(--fs-eyebrow)/1.5 var(--body);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--secondary);
+}
+.display {
+  font: 800 var(--fs-display)/1.07 var(--display);
+  letter-spacing: -.055em;
+  max-width: 900px;
+  margin: var(--s5) 0;
+}
+hr { border: 0; border-top: 1px solid var(--line); margin: var(--s6) 0; }
+[hidden] { display: none !important; }
+.skip {
+  position: fixed; top: -100px; left: 16px;
+  background: var(--surface); padding: 12px; z-index: 100;
+}
+.skip:focus { top: 12px; }
+
+.row,.spread,.actions,.legend,.brand,.navlink,.topbar,.badge {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+}
+.row,.spread,.actions,.legend { flex-wrap: wrap; }
+.spread { justify-content: space-between; }
+.actions { gap: var(--s2); }
+.stack { display: grid; gap: var(--s5); min-width: 0; }
+.grid2,.grid3,.grid4,.split {
+  display: grid;
+  gap: var(--gutter);
+  min-width: 0;
+}
+.grid2 { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.grid3 { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.grid4 { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.split { grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); }
+.grid2 > *, .grid3 > *, .grid4 > *, .split > * { min-width: 0; }
+.grow { flex: 1; min-width: 0; }
+.mt { margin-top: var(--s5); }
+.mb { margin-bottom: var(--s5); }
+.reading { max-width: var(--reading); }
+.right { text-align: right; }
+.wrap { overflow-wrap: anywhere; white-space: pre-wrap; }
+.icon {
+  width: 19px; height: 19px;
+  flex: 0 0 auto;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.btn, .iconbtn, .seg button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  min-height: 40px;
+  border: 1px solid transparent;
+  padding: 0 var(--s4);
+  border-radius: var(--r2);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--ink);
+  background: transparent;
+  transition: background var(--fast), border-color var(--fast),
+              transform var(--fast) var(--ease), color var(--fast);
+}
+.btn:hover,.iconbtn:hover { background: var(--muted); text-decoration: none; }
+.btn:active:not(:disabled),.iconbtn:active { transform: scale(.97); }
+.btn.primary { background: var(--accent); color: var(--on-accent); }
+.btn.primary:hover { background: var(--accent-hover); }
+.btn.secondary,.iconbtn { background: var(--surface); border-color: var(--line); }
+.btn.secondary:hover,.iconbtn:hover { border-color: var(--strong-line); background: var(--muted); }
+.btn.tertiary { color: var(--accent); }
+.btn.danger { color: var(--error); border-color: var(--line); }
+.btn.compact { min-height: 32px; padding: 0 10px; font-size: 12px; }
+.iconbtn { padding: 0; width: 40px; flex-shrink: 0; }
+.btn:disabled { background: var(--disabled-bg); color: var(--disabled); }
+.seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 4px;
+  background: var(--muted);
+  border-radius: var(--r2);
+}
+.seg button { min-height: 32px; padding: 0 13px; color: var(--secondary); }
+.seg button[aria-pressed=true] {
+  background: var(--surface); color: var(--ink); box-shadow: var(--shadow-1);
+}
+.badge {
+  display: inline-flex;
+  width: fit-content;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: var(--pill);
+  font: 550 12px/1.5 var(--body);
+  background: var(--neutral-bg);
+  color: var(--neutral);
+}
+.badge::before {
+  content: ""; width: 6px; height: 6px;
+  border-radius: 50%; background: currentColor; flex-shrink: 0;
+}
+.success { color: var(--success); background: var(--success-bg); }
+.warning { color: var(--warning); background: var(--warning-bg); }
+.error { color: var(--error); background: var(--error-bg); }
+.info { color: var(--info); background: var(--info-bg); }
+.fairness { color: var(--fairness); background: var(--fairness-bg); }
+.notice {
+  border-left: 3px solid currentColor;
+  padding: var(--s4) var(--s5);
+  border-radius: 0 var(--r2) var(--r2) 0;
+  line-height: 1.65;
+  font-size: var(--fs-small);
+}
+.notice strong { font-weight: 650; }
+.notice p:last-child { margin-bottom: 0; }
+
+label.field { display: grid; gap: 6px; min-width: 0; }
+.field > span, legend {
+  color: var(--secondary);
+  font-weight: 550;
+  font-size: var(--fs-small);
+}
+input:not([type=checkbox]):not([type=radio]):not([type=range]),
+select,textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--strong-line);
+  border-radius: var(--r2);
+  padding: 9px 12px;
+  transition: border-color var(--fast), box-shadow var(--fast);
+}
+input:focus,select:focus,textarea:focus {
+  border-color: var(--focus) !important;
+  box-shadow: var(--ring);
+}
+input[type=checkbox],input[type=radio],input[type=range] {
+  accent-color: var(--accent);
+}
+input[type=checkbox],input[type=radio] { width: 17px; height: 17px; }
+input[type=range] { width: 100%; }
+textarea { resize: vertical; min-height: 105px; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.check { display: inline-flex; align-items: center; gap: 8px; }
+.filters {
+  display: flex; gap: var(--s3);
+  align-items: end; flex-wrap: wrap;
+}
+.filters > label { flex: 1 1 140px; }
+.filters > .search { flex: 2 1 220px; }
+
+.brand {
+  font: 800 18px var(--display);
+  letter-spacing: -.055em;
+  white-space: nowrap;
+}
+.brand b { font-weight: 800; }
+.brand em { color: var(--accent); font-style: normal; }
+.mark { width: 32px; height: 32px; flex: 0 0 auto; }
+.sidebar {
+  position: fixed; inset: 0 auto 0 0;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+  width: var(--sidebar);
+  z-index: var(--z-nav);
+  display: flex;
+  flex-direction: column;
+  padding: 0 14px 16px;
+  transition: width var(--normal) var(--ease),
+              transform var(--normal) var(--ease);
+}
+.sidebar .brand { min-height: 76px; padding: 0 10px; }
+.sidebar nav { overflow-y: auto; flex: 1; padding: 4px 0; }
+.navgroup { padding: 21px 12px 8px; font-size: 10px; }
+.navlink {
+  position: relative;
+  min-height: 43px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: var(--r2);
+  color: var(--secondary);
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 500;
+  margin: 3px 0;
+  transition: background var(--fast), color var(--fast);
+}
+.navlink:hover { background: var(--muted); color: var(--ink); }
+.navlink.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 650;
+}
+.navlink.active::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 10px; bottom: 10px;
+  width: 3px;
+  border-radius: var(--pill);
+  background: var(--accent);
+  animation: indicator var(--normal) var(--ease);
+}
+.sidefoot { padding: var(--s4) 10px 0; border-top: 1px solid var(--line); }
+.workspace {
+  margin-left: var(--sidebar);
+  transition: margin var(--normal) var(--ease);
+  min-width: 0;
+}
+.topbar {
+  height: var(--header);
+  padding: 0 clamp(16px,3vw,44px);
+  position: sticky; top: 0;
+  z-index: var(--z-top);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  justify-content: space-between;
+}
+.crumb {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px; min-width: 0;
+}
+.crumb strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#main {
+  max-width: var(--container);
+  margin: auto;
+  padding: clamp(22px,3.2vw,48px);
+  min-width: 0;
+}
+.page { display: grid; gap: var(--s6); min-width: 0; }
+.page > * { min-width: 0; }
+.pagehead { display: flex; justify-content: space-between; gap: 18px; align-items: end; flex-wrap: wrap; }
+.pagehead h1 { margin: 5px 0 8px; }
+.pagehead p { margin: 0; max-width: 740px; }
+.mobile { display: none; }
+.scrim { display: none; }
+
+@media(min-width:981px) {
+  body.collapsed .sidebar { width: var(--rail); }
+  body.collapsed .workspace { margin-left: var(--rail); }
+  body.collapsed .navtext,
+  body.collapsed .navgroup,
+  body.collapsed .sidefoot,
+  body.collapsed .sidebar .brand b { display: none; }
+  body.collapsed .navlink { justify-content: center; }
+  body.collapsed .sidebar .brand { justify-content: center; padding: 0; }
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r3);
+  box-shadow: var(--shadow-1);
+  padding: clamp(16px,2.1vw,30px);
+  min-width: 0;
+}
+.panel > .spread:first-child { margin-bottom: var(--s5); }
+.sectionhead { margin-bottom: var(--s4); }
+.sectionhead p { margin: 5px 0 0; }
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  padding: var(--s6) 0;
+  border-top: 1px solid var(--strong-line);
+  border-bottom: 1px solid var(--strong-line);
+}
+.kpi { padding: 0 var(--s6); min-width: 0; }
+.kpi:first-child { padding-left: 0; }
+.kpi + .kpi { border-left: 1px solid var(--line); }
+.kpi .value {
+  font: 600 clamp(22px,2.3vw,35px)/1.3 var(--mono);
+  letter-spacing: -.065em;
+  margin: 9px 0 5px;
+  font-variant-numeric: tabular-nums;
+}
+.kpi .value.smallvalue { font-size: 22px; }
+.kpi .caption { display: block; }
+.metric-title { font-size: 13px; color: var(--secondary); font-weight: 550; }
+.tablewrap { overflow-x: auto; max-width: 100%; }
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+  text-align: left;
+}
+th {
+  padding: 12px 13px;
+  color: var(--secondary);
+  font-weight: 550;
+  font-size: 12px;
+  background: var(--muted);
+  white-space: nowrap;
+}
+td { padding: 15px 13px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+tbody tr { transition: background var(--fast); }
+tbody tr:hover { background: var(--muted); }
+th .sort {
+  padding: 0; background: none; border: 0;
+  color: inherit; font-weight: inherit;
+}
+td .badge { white-space: nowrap; }
+.pagination {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 14px;
+  padding-top: 18px;
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.definition {
+  display: grid;
+  grid-template-columns: minmax(110px,1fr) minmax(0,1.3fr);
+  margin: 0;
+}
+.definition dt,.definition dd {
+  margin: 0;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.definition dt { color: var(--secondary); padding-right: 14px; }
+.definition dd { font-weight: 500; }
+.definition > :nth-last-child(-n+2) { border-bottom: 0; }
+.legend { gap: 18px; font-size: 12px; color: var(--secondary); }
+.legend i {
+  display: inline-block; width: 10px; height: 10px;
+  border-radius: 3px; margin-right: 7px;
+}
+.chart { display: grid; gap: 21px; }
+.chartgroup { display: grid; gap: 8px; }
+.chartname { font-weight: 550; font-size: 13px; }
+.barline {
+  display: grid;
+  grid-template-columns: 16px minmax(0,1fr) 82px;
+  align-items: center; gap: 9px;
+  font-size: 12px;
+}
+.track {
+  background: var(--chart-track);
+  height: 11px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.bar {
+  height: 100%;
+  width: var(--amount);
+  background: var(--bar-color);
+  border-radius: 3px;
+  transform-origin: left;
+  animation: grow var(--chart-time) var(--ease) both;
+  transition: width var(--slow) var(--ease);
+}
+.barline:hover .bar { filter: brightness(1.09); }
+.chartaxis { display: flex; justify-content: space-between; padding: 0 91px 0 25px; font-size: 11px; color: var(--secondary); }
+.distribution {
+  display: flex;
+  height: 22px;
+  border-radius: var(--r1);
+  overflow: hidden;
+  margin: 19px 0;
+  background: var(--chart-track);
+}
+.distribution span { animation: grow var(--chart-time) var(--ease); transform-origin: left; }
+.empty {
+  text-align: center;
+  padding: 32px 18px;
+  background: var(--muted);
+  border-radius: var(--r2);
+  color: var(--secondary);
+}
+.empty h4 { color: var(--ink); margin-bottom: 7px; }
+.empty p { margin: 0 auto; max-width: 480px; font-size: 13px; }
+.empty .icon { width: 26px; height: 26px; margin-bottom: 8px; }
+.timeline { display: grid; padding-left: 6px; }
+.event {
+  padding: 0 0 23px 22px;
+  position: relative;
+  border-left: 1px solid var(--strong-line);
+  overflow-wrap: anywhere;
+}
+.event:last-child { padding-bottom: 0; border-color: transparent; }
+.event::before {
+  content: ""; position: absolute; top: 6px; left: -5px;
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+.event time { display: block; font-size: 11px; color: var(--secondary); }
+.event p { margin: 4px 0; }
+details {
+  padding: 14px 0; border-bottom: 1px solid var(--line);
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ink);
+}
+details[open] summary { margin-bottom: 12px; }
+details[open] > :not(summary) { animation: enter var(--normal) var(--ease); }
+.tip {
+  border-radius: 50%;
+  width: 19px; height: 19px;
+  padding: 0;
+  border: 1px solid var(--strong-line);
+  background: transparent;
+  color: var(--secondary);
+  font-size: 12px;
+  cursor: help;
+}
+#tooltip {
+  position: fixed;
+  max-width: 260px;
+  padding: 10px 13px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 12px;
+  border-radius: var(--r2);
+  pointer-events: none;
+  z-index: 100;
+  box-shadow: var(--shadow-2);
+  animation: enter var(--fast) var(--ease);
+}
+
+dialog {
+  width: min(590px,calc(100% - 28px));
+  max-height: 90dvh;
+  overflow: auto;
+  color: var(--ink);
+  margin: auto;
+  padding: clamp(20px,3vw,32px);
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: var(--r3);
+  box-shadow: var(--shadow-3);
+}
+dialog[open] { animation: zoom var(--normal) var(--ease); }
+dialog::backdrop { background: var(--overlay); }
+dialog .heading { margin-bottom: var(--s5); }
+dialog form { display: grid; gap: var(--s4); }
+.toast {
+  position: fixed; bottom: 24px; right: 24px;
+  max-width: min(400px,calc(100vw - 40px));
+  z-index: var(--z-toast);
+  background: var(--ink); color: var(--surface);
+  padding: 14px 20px;
+  border-radius: var(--r2);
+  box-shadow: var(--shadow-2);
+  animation: enter var(--normal) var(--ease);
+}
+.skeleton {
+  background: var(--chart-track);
+  height: 16px;
+  border-radius: var(--r1);
+  animation: loading 1s var(--ease) 2 alternate;
+}
+.hero {
+  padding: clamp(32px,6vw,85px) 0;
+  border-bottom: 1px solid var(--strong-line);
+}
+.swatches { display: grid; grid-template-columns: repeat(auto-fit,minmax(130px,1fr)); gap: 14px; }
+.swatch { min-width: 0; }
+.swatch div { height: 80px; border: 1px solid var(--line); border-radius: var(--r2); margin-bottom: 7px; }
+.swatch code { font-size: 11px; }
+.guide { max-width: 1180px; margin: auto; padding: 0 clamp(18px,5vw,60px) 70px; }
+.guide section { padding: 44px 0; border-bottom: 1px solid var(--line); }
+.guide section > h2 { margin-bottom: 22px; }
+.guide .topbar { padding: 0; background: var(--bg); }
+.guide .guide-nav { padding: 15px 0; gap: 18px; font-size: 13px; }
+.guide .type-row { display: grid; grid-template-columns: 140px 1fr; align-items: baseline; gap: 15px; margin: 18px 0; }
+footer { margin-top: 36px; color: var(--quiet); font-size: 12px; }
+
+.enter { animation: enter var(--normal) var(--ease) both; }
+.reveal { animation: reveal var(--slow) var(--ease) both; }
+.kpi:nth-child(2) .value { animation-delay: 45ms; }
+.kpi:nth-child(3) .value { animation-delay: 90ms; }
+.kpi:nth-child(4) .value { animation-delay: 135ms; }
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes reveal {
+  from { opacity: 0; transform: translateX(-7px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes zoom {
+  from { opacity: 0; transform: scale(.975) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes indicator {
+  from { transform: scaleY(.2); opacity: 0; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+@keyframes loading { from { opacity: .5; } to { opacity: 1; } }
+
+@media(max-width:1180px) {
+  .split { grid-template-columns: 1fr; }
+  .grid4 { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .kpi { padding: 0 15px; }
+}
+@media(max-width:980px) {
+  .workspace { margin-left: 0; }
+  .sidebar { transform: translateX(-102%); width: min(285px,88vw); }
+  body.drawer .sidebar { transform: translateX(0); }
+  body.drawer .scrim {
+    display: block; position: fixed; inset: 0;
+    background: var(--overlay); z-index: var(--z-overlay);
+    border: 0; width: 100%; height: 100%;
+  }
+  body.drawer { overflow: hidden; }
+  .desktop { display: none !important; }
+  .mobile { display: inline-flex; }
+  .grid3 { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:680px) {
+  :root { --gutter: 16px; --header: 58px; }
+  .grid2,.grid3,.grid4,.split { grid-template-columns: 1fr; }
+  .kpis { grid-template-columns: repeat(2,minmax(0,1fr)); row-gap: 24px; }
+  .kpi:nth-child(odd) { border-left: 0; padding-left: 0; }
+  .kpi .value { font-size: 24px; }
+  .page { gap: 20px; }
+  .topbar { padding: 0 15px; }
+  #main { padding: 22px 16px; }
+  .crumb .muted,.crumb .divider,.wide-only { display: none; }
+  .topbar .actions { flex-wrap: nowrap; }
+  .filters > label { flex: 1 1 130px; }
+  .filters > .search { flex-basis: 100%; }
+  .btn { padding: 0 12px; }
+  .panel { padding: 17px; }
+  .guide .type-row { grid-template-columns: 1fr; gap: 5px; }
+  .definition { grid-template-columns: minmax(95px,.9fr) minmax(0,1.2fr); }
+  th,td { padding: 12px 10px; }
+  .toast { right: 16px; bottom: 16px; }
+  .pagehead .actions { width: 100%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media print {
+  .sidebar,.topbar,.actions,.btn,.iconbtn,.scrim,.toast { display: none !important; }
+  .workspace { margin: 0; }
+  .panel { box-shadow: none; break-inside: avoid; }
+  body { background: var(--surface); }
+}
+
+  </style>
+  <script>
+    try {
+      document.documentElement.dataset.theme =
+        JSON.parse(localStorage.getItem('fairlend.theme')) === 'dark'
+          ? 'dark' : 'light';
+    } catch {}
+  </script>
+</head>
+<body>
+  <div id="root">
+    <div style="max-width:800px;margin:90px auto;padding:24px">
+      <div class="skeleton" style="height:36px;width:55%"></div>
+      <div class="skeleton mt"></div>
+      <div class="skeleton mt" style="width:80%"></div>
+      <noscript>Enable JavaScript to use the FAIRLEND prototype.</noscript>
+    </div>
+  </div>
+  <dialog id="modal" aria-labelledby="modal-title"></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="tooltip" role="tooltip" hidden></div>
+  <script>
+
+const $ = id => document.getElementById(id);
+
+const esc = value => String(value ?? '').replace(/[&<>"']/g,
+  c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])
+);
+
+const number = value => value == null ? '—' :
+  new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(value);
+
+const percent = value => value == null ? '—' : (value * 100).toFixed(2) + '%';
+
+const signed = x => x == null ? '—' :
+  (x > 0 ? '+' : '') + x.toFixed(2) + ' pp';
+
+const storage = {
+  read(key, fallback) {
+    try { return JSON.parse(localStorage.getItem('fairlend.'+key)) ?? fallback; }
+    catch { return fallback; }
+  },
+  write(key,value) {
+    try {
+      localStorage.setItem('fairlend.'+key,JSON.stringify(value));
+      return true;
+    } catch { return false; }
+  }
+};
+
+const paths = {
+  home:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+  people:'M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2 M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M17 4a4 4 0 0 1 0 7 M21 21v-2a4 4 0 0 0-3-4',
+  file:'M5 3h10l4 4v14H5z M14 3v5h5 M8 12h8 M8 16h6',
+  explain:'M4 19h16 M4 15h11 M4 11h16 M4 7h7 M4 3h13',
+  scale:'M12 3v17 M5 6h14 M5 6l-4 8h8z M19 6l-4 8h8z M7 21h10',
+  sliders:'M4 5h16 M4 12h16 M4 19h16 M8 3v4 M16 10v4 M10 17v4',
+  review:'M4 4h16v13H9l-5 4z M8 8h8 M8 12h5',
+  clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M12 7v5l3 2',
+  shield:'M12 3l8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6z M8 12l3 3 5-6',
+  layers:'M12 3l10 5-10 5L2 8z M2 12l10 5 10-5 M2 16l10 5 10-5',
+  menu:'M3 5h18 M3 12h18 M3 19h18',
+  moon:'M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11z',
+  sun:'M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l1 1 M18 18l1 1 M5 19l1-1 M18 6l1-1',
+  close:'M5 5l14 14 M19 5L5 19',
+  arrow:'M4 12h16 M14 6l6 6-6 6',
+  download:'M12 3v12 M7 10l5 5 5-5 M4 16v5h16v-5',
+  empty:'M4 5h16v14H4z M4 13h5l2 3h2l2-3h5',
+  collapse:'M3 4h18v16H3z M9 4v16 M16 9l-3 3 3 3',
+  plus:'M12 4v16 M4 12h16',
+  upload:'M12 16V4 M7 9l5-5 5 5 M4 16v5h16v-5'
+};
+
+function icon(name) {
+  return `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="${paths[name] || paths.file}"/></svg>`;
+}
+
+function logo() {
+  return `<div class="brand">
+    <svg class="mark" viewBox="0 0 36 36" aria-hidden="true">
+      <path fill="var(--accent)" d="M3 4H33L27 11H10V32H3Z"/>
+      <path fill="var(--ink)" d="M14 15H29L23 22H14Z"/>
+      <path fill="var(--accent)" d="M14 26H21V32H14Z"/>
+    </svg>
+    <b>FAIRLEND <em>AI</em></b>
+  </div>`;
+}
+
+function button(text,action,kind='secondary',symbol='') {
+  return `<button type="button" class="btn ${kind}" data-action="${esc(action)}">
+    ${symbol ? icon(symbol) : ''}${esc(text)}</button>`;
+}
+
+function iconButton(name,action,label,extra='') {
+  return `<button type="button" class="iconbtn ${extra}"
+    data-action="${esc(action)}" aria-label="${esc(label)}"
+    title="${esc(label)}">${icon(name)}</button>`;
+}
+
+function badge(text,tone='') {
+  return `<span class="badge ${tone}">${esc(text)}</span>`;
+}
+
+function tip(text) {
+  return `<button type="button" class="tip"
+    aria-label="${esc(text)}" data-tip="${esc(text)}">?</button>`;
+}
+
+function notice(text,tone='info') {
+  return `<div class="notice ${tone}">${text}</div>`;
+}
+
+function empty(title,text) {
+  return `<div class="empty">${icon('empty')}
+    <h4>${esc(title)}</h4><p>${esc(text)}</p></div>`;
+}
+
+function panel(title,content,action='') {
+  return `<section class="panel">
+    <div class="spread"><h3>${title}</h3>${action}</div>
+    ${content}</section>`;
+}
+
+function field(label,name,value='',type='text',attrs='') {
+  return `<label class="field">
+    <span>${esc(label)}</span>
+    <input type="${type}" name="${esc(name)}" value="${esc(value)}" ${attrs}>
+  </label>`;
+}
+
+function selectField(label,name,options,value='',attrs='') {
+  return `<label class="field">
+    <span>${esc(label)}</span>
+    <select name="${esc(name)}" ${attrs}>
+      ${options.map(o => {
+        const [key,text] = Array.isArray(o) ? o : [o,o];
+        return `<option value="${esc(key)}"
+          ${String(key)===String(value)?'selected':''}>${esc(text)}</option>`;
+      }).join('')}
+    </select></label>`;
+}
+
+function table(head,rows,label='Data table') {
+  return `<div class="tablewrap" tabindex="0" role="region"
+    aria-label="${esc(label)}">
+    <table><thead><tr>${head.map(h=>`<th scope="col">${h}</th>`).join('')}
+    </tr></thead><tbody>
+      ${rows.map(row=>`<tr>${row.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}
+    </tbody></table></div>`;
+}
+
+function definitions(items) {
+  return `<dl class="definition">
+    ${items.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${v}</dd>`).join('')}
+  </dl>`;
+}
+
+function kpi(label,value,note) {
+  return `<div class="kpi">
+    <div class="metric-title">${label}</div>
+    <div class="value reveal">${value}</div>
+    <span class="caption">${note}</span></div>`;
+}
+
+function legend() {
+  return `<div class="legend">
+    <span><i style="background:var(--chart-a)"></i>Model A</span>
+    <span><i style="background:var(--chart-c)"></i>Model C</span>
+  </div>`;
+}
+
+function comparisonChart(rows,max=50,unit=' pp',digits=2) {
+  return `<div class="chart" role="group" aria-label="Model comparison">
+    ${legend()}
+    ${rows.map(([name,a,c])=>`<div class="chartgroup">
+      <div class="chartname">${esc(name)}</div>
+      ${[a,c].map((v,i)=>{
+        const model=i?'C':'A';
+        const description=`${name}, Model ${model}: ${v.toFixed(digits)}${unit}`;
+        return `<div class="barline" tabindex="0" data-tip="${esc(description)}"
+          aria-label="${esc(description)}">
+          <span class="mono">${model}</span>
+          <div class="track"><div class="bar" style="
+            --amount:${Math.min(100,Math.max(0,v/max*100))}%;
+            --bar-color:var(--chart-${model.toLowerCase()})"></div></div>
+          <span class="num right">${v.toFixed(digits)}${unit}</span>
+        </div>`;
+      }).join('')}
+    </div>`).join('')}
+    <div class="chartaxis"><span>0</span><span>${max/2}</span>
+      <span>${max}${unit}</span></div>
+  </div>`;
+}
+
+function segmented(options,current,action) {
+  return `<div class="seg" role="group" aria-label="View selection">
+    ${options.map(([key,label])=>`<button type="button"
+      aria-pressed="${key===current}" data-action="${action}:${key}">
+      ${esc(label)}</button>`).join('')}</div>`;
+}
+
+let toastTimer;
+function notify(text) {
+  const el=$('toast');
+  el.textContent=text;
+  el.hidden=false;
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>el.hidden=true,3600);
+}
+
+function modal(title,content) {
+  const el=$('modal');
+  el.innerHTML=`<div class="spread heading">
+    <h2 id="modal-title">${esc(title)}</h2>
+    ${iconButton('close','close','Close dialog')}</div>${content}`;
+  if(!el.open) el.showModal();
+}
+
+function download(name,content,type='application/json') {
+  const url=URL.createObjectURL(new Blob([content],{type}));
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=name;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme=theme;
+  storage.write('theme',theme);
+  document.querySelectorAll('[data-action="theme"]').forEach(el=>{
+    el.innerHTML=icon(theme==='dark'?'sun':'moon');
+    el.setAttribute('aria-label',theme==='dark'?'Use light mode':'Use dark mode');
+  });
+}
+
+function commonAction(action) {
+  if(action==='theme') {
+    applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+    return true;
+  }
+  if(action==='close') {
+    $('modal').close();
+    return true;
+  }
+  return false;
+}
+
+function showTip(target) {
+  const t=target.closest('[data-tip]');
+  if(!t)return;
+  const el=$('tooltip');
+  el.textContent=t.dataset.tip;
+  el.hidden=false;
+  const r=t.getBoundingClientRect();
+  el.style.left=Math.max(10,Math.min(innerWidth-el.offsetWidth-10,r.left))+'px';
+  const above=r.top-el.offsetHeight-10;
+  el.style.top=(above>8?above:r.bottom+8)+'px';
+}
+document.addEventListener('mouseover',e=>showTip(e.target));
+document.addEventListener('focusin',e=>showTip(e.target));
+for(const ev of ['mouseout','focusout','scroll']) {
+  document.addEventListener(ev,()=>$('tooltip').hidden=true,true);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')$('tooltip').hidden=true;
+});
+
+const results=[
+  ['ROC-AUC','0.7579','0.7576'],
+  ['PR-AUC','0.2390','0.2392'],
+  ['Brier score','0.0680','0.0680'],
+  ['Accuracy','85.30%','85.75%'],
+  ['Recall','39.63%','37.81%']
+];
+
+const disparities={
+  gender:[
+    ['True positive rate gap',10.35,5.67],
+    ['False positive rate gap',5.54,3.75],
+    ['Average predicted risk gap',1.99,1.42]
+  ],
+  age:[
+    ['True positive rate gap',42.75,43.33],
+    ['False positive rate gap',21.81,20.48],
+    ['Average predicted risk gap',7.19,7.13]
+  ]
+};
+
+function performanceTable() {
+  return table(['Test metric','Model A','Model C'],
+    results.map(([m,a,c])=>[
+      m,`<span class="num">${a}</span>`,`<span class="num">${c}</span>`
+    ]),'Reported model test results');
+}
+
+
+const palette=[
+  ['Background','bg'],['Surface','surface'],['Elevated','raised'],
+  ['Primary text','ink'],['Secondary text','secondary'],
+  ['Accent','accent'],['Accent soft','accent-soft'],
+  ['Border','line'],['Chart A','chart-a'],['Chart C','chart-c']
+];
+
+const statusTokens=[
+  ['Success','success'],['Verified','success'],['Low risk','success'],
+  ['Warning','warning'],['Elevated risk','warning'],
+  ['Review required','warning'],['Error','error'],
+  ['Information','info'],['Pending','info'],
+  ['Unverified',''],['Neutral',''],['Fairness alert','fairness']
+];
+
+function swatches(theme) {
+  return `<div data-theme="${theme}" class="panel">
+    <h3 class="mb">${theme==='dark'?'Dark':'Light'} palette</h3>
+    <div class="swatches">${palette.map(([name,key])=>`
+      <div class="swatch">
+        <div style="background:var(--${key})"></div>
+        <strong>${name}</strong><br>
+        <code data-colour="${key}"></code>
+      </div>`).join('')}</div></div>`;
+}
+
+function guide() {
+  $('root').innerHTML=`
+    <main class="guide" id="main">
+      <div class="topbar">
+        ${logo()}
+        <div class="actions">
+          <a class="btn secondary wide-only" href="fairlend-prototype.html">
+            Open application ${icon('arrow')}</a>
+          ${iconButton('moon','theme','Switch colour theme')}
+        </div>
+      </div>
+
+      <nav class="row guide-nav" aria-label="Style guide sections">
+        ${['Identity','Colour','Typography','Layout','Components','Charts','Motion','Accessibility','Tokens']
+          .map(x=>`<a href="#${x.toLowerCase()}">${x}</a>`).join('')}
+      </nav>
+
+      <div class="hero" id="identity">
+        <div class="eyebrow">FAIRLEND AI / Design system / Research edition</div>
+        <h1 class="display">Credit decisions deserve<br>
+          <span class="accent">more than a score.</span></h1>
+        <p class="large muted reading">
+          Understand risk. Expose disparities. Give every applicant a clearer path forward.
+        </p>
+        <div class="actions mt">
+          <a class="btn primary" href="#principles">Explore FAIRLEND ${icon('arrow')}</a>
+          <a class="btn secondary" href="fairlend-prototype.html">View the Demo</a>
+        </div>
+      </div>
+
+      <section id="principles">
+        <h2>01 / Brand foundation</h2>
+        <div class="grid2">
+          <div>
+            <h3>Evidence before judgement.</h3>
+            <p class="muted mt">Fairness, Accountability, Interpretability and
+            Recourse in Lending. A governance and explainability layer for
+            investigating model behaviour and challenging incorrect information.</p>
+            <div class="panel mt">${logo()}</div>
+          </div>
+          ${definitions([
+            ['Fairness','Measure disparities without claiming guaranteed fairness.'],
+            ['Accountability','Preserve the distinction between model output and human action.'],
+            ['Interpretability','Explain supported contributions, not imagined causes.'],
+            ['Recourse','Make corrections and human review discoverable.'],
+            ['Reliability','Present calibration and limitations together.'],
+            ['Transparency','Identify provenance and missing evidence.']
+          ])}
+        </div>
+        ${notice('Voice: direct, measured, specific. Say “Observed disparity” rather than “Discrimination confirmed”. Say “Estimated default risk” rather than “Approval probability”.')}
+      </section>
+
+      <section id="colour">
+        <h2>02 / Colour architecture</h2>
+        <p class="muted">Blue identifies action and Model A. Teal identifies Model C.
+        Amber requests attention. Violet marks fairness investigations.
+        Red is reserved for errors or genuine warnings.</p>
+        <div class="stack mt">${swatches('light')}${swatches('dark')}</div>
+        <h3 class="mt">Semantic states</h3>
+        <div class="row mt">${statusTokens.map(([t,c])=>badge(t,c)).join('')}</div>
+        <p class="caption mt">Every state includes a text label. Colour is redundant information.</p>
+      </section>
+
+      <section id="typography">
+        <h2>03 / Typography</h2>
+        ${[
+          ['Display','<div class="display" style="font-size:44px;margin:0">Explain the outcome.</div>'],
+          ['H1 / Manrope','<h1>Executive Overview</h1>'],
+          ['H2','<h2>Model performance</h2>'],
+          ['H3','<h3>Observed disparities</h3>'],
+          ['H4','<h4>Applicant information</h4>'],
+          ['Body large','<span class="large">Understand the evidence behind an estimate.</span>'],
+          ['Body / Inter','Risk estimates are not lending decisions.'],
+          ['Small','<span class="small">Research demonstration only.</span>'],
+          ['Caption','<span class="caption">Reported test-set metrics</span>'],
+          ['Eyebrow','<span class="eyebrow">Model governance</span>'],
+          ['Numeric','<span class="mono large">307,511 · 0.7579 · 85.30%</span>']
+        ].map(([name,sample])=>`<div class="type-row">
+          <span class="caption">${name}</span><div>${sample}</div></div>`).join('')}
+        <p class="muted">Use JetBrains Mono for identifiers, percentages and comparative
+        numbers. Keep analytical headings smaller than marketing headlines.</p>
+      </section>
+
+      <section id="layout">
+        <h2>04 / Space, grid and elevation</h2>
+        <div class="grid2">
+          <div>
+            ${[4,8,12,16,20,24,32,40,48,64,80].map(n=>`
+              <div class="row" style="margin-bottom:10px">
+                <code style="width:58px">${n}px</code>
+                <div style="width:${n*2}px;height:12px;background:var(--accent);
+                  border-radius:var(--r1)"></div>
+              </div>`).join('')}
+          </div>
+          ${definitions([
+            ['Base unit','4 px'],
+            ['Desktop','12 columns / 24 px gutter'],
+            ['Container','1,500 px maximum'],
+            ['Reading width','760 px maximum'],
+            ['Sidebar','246 px expanded / 76 px collapsed'],
+            ['Large laptop','≤ 1,180 px: simplify split layouts'],
+            ['Tablet','≤ 980 px: navigation drawer'],
+            ['Mobile','≤ 680 px: single-column content'],
+            ['Radii','4 / 7 / 12 / 16 px'],
+            ['Layer order','Content → header → scrim → navigation → feedback']
+          ])}
+        </div>
+        <div class="grid3 mt">
+          ${[1,2,3].map(n=>`<div class="panel"
+            style="box-shadow:var(--shadow-${n})">
+            <h4>Elevation ${n}</h4>
+            <p class="muted">${['Content surface','Floating control','Modal dialog'][n-1]}</p>
+          </div>`).join('')}
+        </div>
+      </section>
+
+      <section id="components">
+        <h2>05 / Components</h2>
+        <h3>Actions</h3>
+        <div class="actions mt mb">
+          ${button('Primary action','sample','primary','arrow')}
+          ${button('Secondary','sample')}
+          ${button('Tertiary','sample','tertiary')}
+          ${iconButton('plus','sample','Add example')}
+          <button class="btn" disabled>Unavailable</button>
+          ${button('Open modal','sample-modal')}
+          ${button('Confirm action','sample-confirm')}
+        </div>
+        <div class="grid2">
+          ${panel('Form controls',`
+            <form id="sample-form" class="stack">
+              ${field('Search applicant','search','','search','placeholder="Applicant ID"')}
+              ${field('Reviewer name','reviewer','','text','required minlength="2"')}
+              ${field('Financial amount','amount',10000,'number','min="0" required')}
+              ${selectField('Review status','status',['Submitted','Under review','Resolved'])}
+              ${field('Review date','date','','date')}
+              <label class="field"><span>Multiple selection</span>
+                <select multiple size="3">
+                  <option>Income</option><option>Credit amount</option>
+                  <option>Loan type</option>
+                </select></label>
+              <label class="check"><input type="checkbox"> Evidence received</label>
+              <fieldset>
+                <legend>Review priority</legend>
+                <label class="check"><input type="radio" name="priority" checked> Standard</label>
+                <label class="check"><input type="radio" name="priority"> Escalated</label>
+              </fieldset>
+              <label class="check"><input type="checkbox" role="switch"
+                id="sample-switch"> Dark mode</label>
+              <button class="btn primary">Validate example</button>
+            </form>
+          `)}
+          <div class="stack">
+            ${panel('Navigation',`
+              <div class="crumb"><span class="muted">Workspace</span> /
+                <strong>Fairness Monitor</strong></div>
+              <div class="mt">
+                <button class="navlink active" data-action="sample">
+                  ${icon('scale')} Fairness Monitor</button>
+                <button class="navlink" data-action="sample">
+                  ${icon('layers')} Model Governance</button>
+              </div>
+              <div id="guide-tabs" class="mt">
+                ${segmented([['a','Model A'],['c','Model C']],'a','guide-tab')}
+              </div>
+              <p id="guide-tab-text" class="small mt">Baseline model selected.</p>
+            `)}
+            ${panel('Context and feedback',`
+              <p>Calibrated risk ${tip('A probability estimate adjusted through calibration. It is not an approval decision.')}</p>
+              ${notice('A statistical difference requires contextual investigation.','fairness')}
+              <div class="mt">${notice('Enter a non-negative financial amount.','error')}</div>
+              <div class="mt">${empty('No results','Change the current filters.')}</div>
+              <div class="stack mt"><div class="skeleton"></div>
+                <div class="skeleton" style="width:68%"></div></div>
+            `)}
+          </div>
+        </div>
+        <h3 class="mt mb">Financial table</h3>
+        ${performanceTable()}
+        <div class="pagination">
+          <span class="caption">All five reported metrics</span>
+          <div class="actions"><button class="btn" disabled>Previous</button>
+          <button class="btn" disabled>Next</button></div>
+        </div>
+        <h3 class="mt mb">Applicant profile and timeline</h3>
+        ${panel('Example record · UI-001',`
+          ${badge('Interface sample','info')}
+          <div class="timeline mt">
+            <div class="event"><strong>Submission</strong>
+              <p class="small muted">Example of an applicant challenge.</p></div>
+            <div class="event"><strong>Human review</strong>
+              <p class="small muted">Example of reviewer documentation.</p></div>
+          </div>
+          <p class="caption mt">Component examples only — not historical audit events.</p>
+        `)}
+      </section>
+
+      <section id="charts">
+        <h2>06 / Financial visualisation</h2>
+        <div class="grid2">
+          ${panel('Gender disparity · 0.16',comparisonChart(disparities.gender,12))}
+          ${panel('Age disparity · 0.16',comparisonChart(disparities.age,50))}
+        </div>
+        <p class="muted mt">Charts begin at zero. Axes and units must be visible.
+        Keep model colours stable across screens. Separate scales are explicitly
+        labelled. Never animate a value into an unsupported estimate.</p>
+      </section>
+
+      <section id="motion">
+        <h2>07 / Motion specification</h2>
+        ${table(['Interaction','Duration','Purpose'],[
+          ['Hover and press','150 ms','Immediate control feedback'],
+          ['Navigation','230 ms','Preserve spatial orientation'],
+          ['Page entrance','230 ms','Communicate a change of context'],
+          ['KPI reveal','350 ms','Establish reading order'],
+          ['Chart rendering','600 ms','Reveal relative magnitude'],
+          ['Modal','230 ms','Establish focus'],
+          ['Reduced motion','Near-instant','Remove unnecessary movement']
+        ])}
+        <p class="mt mono">cubic-bezier(.22,.61,.36,1)</p>
+        ${button('Replay chart entrance','replay')}
+        <div id="guide-chart" class="mt">${comparisonChart(disparities.gender,12)}</div>
+      </section>
+
+      <section id="accessibility">
+        <h2>08 / Accessibility and trust</h2>
+        <div class="grid2">
+          ${definitions([
+            ['Keyboard','All actions must be keyboard reachable.'],
+            ['Focus','2 px visible outline with 3 px offset.'],
+            ['Motion','Respect prefers-reduced-motion.'],
+            ['Target size','40 px standard controls; compact controls only where necessary.'],
+            ['Forms','Persistent labels and native validity feedback.']
+          ])}
+          ${definitions([
+            ['Tables','Real headers and controlled overflow.'],
+            ['Charts','Expose exact values in readable text.'],
+            ['Errors','Describe what failed and how to correct it.'],
+            ['Status','Never communicate through colour alone.'],
+            ['Trust','Disclose missing values, unsupported claims and research limitations.']
+          ])}
+        </div>
+      </section>
+
+      <section id="tokens">
+        <h2>09 / Source-of-truth tokens</h2>
+        <p class="muted">The design tokens below are the same declarations used by the application.</p>
+        ${button('Download shared CSS','download-css','secondary','download')}
+        <details class="mt"><summary>View CSS token declarations</summary>
+          <pre id="token-source"></pre></details>
+        <p class="caption mt">Fonts: Manrope, Inter and JetBrains Mono.
+        Google Fonts is optional; local system fallbacks are included.</p>
+      </section>
+
+      <footer>FAIRLEND AI · Research demonstration · Design system</footer>
+    </main>`;
+
+  document.querySelectorAll('[data-colour]').forEach(el=>{
+    el.textContent=getComputedStyle(el).getPropertyValue('--'+el.dataset.colour).trim();
+  });
+
+  $('token-source').textContent=$('shared-css').textContent.split('* { box-sizing')[0];
+  applyTheme(storage.read('theme','light'));
+  $('sample-switch').checked=document.documentElement.dataset.theme==='dark';
+}
+
+guide();
+
+document.addEventListener('click',e=>{
+  const target=e.target.closest('[data-action]');
+  if(!target)return;
+  const action=target.dataset.action;
+
+  if(commonAction(action)) {
+    $('sample-switch').checked=document.documentElement.dataset.theme==='dark';
+    return;
+  }
+
+  if(action==='sample')notify('Example interaction completed.');
+  if(action==='sample-modal')modal('Review information',
+    `<p>This demonstration modal uses native keyboard focus management.</p>
+     <div class="actions mt">${button('Done','close','primary')}</div>`);
+  if(action==='sample-confirm')modal('Confirm example',
+    `<p>No applicant information will be modified.</p>
+    <div class="actions">${button('Cancel','close')}${button('Confirm','confirmed','primary')}</div>`);
+  if(action==='confirmed') {
+    $('modal').close();notify('Example confirmed.');
+  }
+  if(action.startsWith('guide-tab:')) {
+    const key=action.split(':')[1];
+    $('guide-tabs').innerHTML=segmented([['a','Model A'],['c','Model C']],key,'guide-tab');
+    $('guide-tab-text').textContent=key==='a'
+      ?'Baseline model selected.':'Employment-feature ablation selected.';
+  }
+  if(action==='replay')$('guide-chart').innerHTML=comparisonChart(disparities.gender,12);
+  if(action==='download-css')download('fairlend-system.css',$('shared-css').textContent,'text/css');
+});
+
+$('sample-form').addEventListener('submit',e=>{
+  e.preventDefault();notify('Example form validated.');
+});
+$('sample-switch').addEventListener('change',e=>applyTheme(e.target.checked?'dark':'light'));
+
+  </script>
+</body>
+</html>
