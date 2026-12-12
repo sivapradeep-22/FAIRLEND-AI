@@ -1,4 +1,3 @@
-
 from pathlib import Path
 
 import joblib
@@ -22,13 +21,17 @@ DATA_DIR = BASE_DIR / "FAIRLEND_DEMO_DATA"
 # 2. LOAD SAVED MODELS AND DEMO DATA
 # --------------------------------------------------
 
-model_A_bundle = joblib.load(ARTIFACTS_DIR / "model_A.joblib")
-model_C_bundle = joblib.load(ARTIFACTS_DIR / "model_C.joblib")
+model_A_bundle = joblib.load(
+    ARTIFACTS_DIR / "model_A.joblib"
+)
+
+model_C_bundle = joblib.load(
+    ARTIFACTS_DIR / "model_C.joblib"
+)
 
 demo_applicants = joblib.load(
     DATA_DIR / "demo_applicants.joblib"
 )
-
 
 
 # --------------------------------------------------
@@ -41,8 +44,6 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# Local development only.
-# We can restrict origins when deploying.
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -53,16 +54,17 @@ app.add_middleware(
 
 
 # --------------------------------------------------
-# 4. MODEL INFERENCE FUNCTION
+# 4. SINGLE APPLICANT INFERENCE
 # --------------------------------------------------
 
 def predict_risk(bundle, applicant):
 
     features = bundle["features"]
 
-    X = applicant.reindex(columns=features).copy()
+    X = applicant.reindex(
+        columns=features
+    ).copy()
 
-    # Restore the categorical definitions used during training
     for col in bundle["categorical_features"]:
 
         categories = bundle["categorical_categories"][col]
@@ -78,7 +80,33 @@ def predict_risk(bundle, applicant):
 
 
 # --------------------------------------------------
-# 5. HEALTH CHECK
+# 5. BATCH INFERENCE
+# --------------------------------------------------
+
+def predict_risks(bundle, applicants):
+
+    features = bundle["features"]
+
+    X = applicants.reindex(
+        columns=features
+    ).copy()
+
+    for col in bundle["categorical_features"]:
+
+        categories = bundle["categorical_categories"][col]
+
+        X[col] = pd.Categorical(
+            X[col],
+            categories=categories
+        )
+
+    probabilities = bundle["model"].predict_proba(X)[:, 1]
+
+    return probabilities
+
+
+# --------------------------------------------------
+# 6. HEALTH CHECK
 # --------------------------------------------------
 
 @app.get("/")
@@ -103,37 +131,45 @@ def health():
 
 
 # --------------------------------------------------
-# 6. LIST DEMO APPLICANTS
+# 7. LIST ALL DEMO APPLICANTS
 # --------------------------------------------------
 
 @app.get("/api/applicants")
 def get_applicants():
 
+    applicant_features = demo_applicants.drop(
+        columns=["DEMO_ID"]
+    )
+
+    # Batch prediction using Model A
+    risks_A = predict_risks(
+        model_A_bundle,
+        applicant_features
+    )
+
+    # Batch prediction using Model C
+    risks_C = predict_risks(
+        model_C_bundle,
+        applicant_features
+    )
+
     applicants = []
 
-    # Use one-row DataFrames to preserve original column dtypes
-    for index in demo_applicants.index:
-
-        applicant = demo_applicants.loc[[index]].drop(
-            columns=["DEMO_ID"]
-        )
-
-        demo_id = str(demo_applicants.at[index, "DEMO_ID"])
-
-        risk_A = predict_risk(
-            model_A_bundle,
-            applicant
-        )
-
-        risk_C = predict_risk(
-            model_C_bundle,
-            applicant
-        )
+    for index, demo_id in enumerate(demo_applicants["DEMO_ID"]):
 
         applicants.append({
-            "demo_id": demo_id,
-            "model_A_risk": round(risk_A * 100, 4),
-            "model_C_risk": round(risk_C * 100, 4)
+
+            "demo_id": str(demo_id),
+
+            "model_A_risk": round(
+                float(risks_A[index]) * 100,
+                4
+            ),
+
+            "model_C_risk": round(
+                float(risks_C[index]) * 100,
+                4
+            )
         })
 
     return {
@@ -142,10 +178,8 @@ def get_applicants():
     }
 
 
-
-
 # --------------------------------------------------
-# 7. PREDICT AN INDIVIDUAL DEMO APPLICANT
+# 8. PREDICT AN INDIVIDUAL DEMO APPLICANT
 # --------------------------------------------------
 
 @app.get("/api/predict/{demo_id}")
@@ -162,7 +196,9 @@ def predict_applicant(demo_id: str):
             detail="Applicant not found"
         )
 
-    applicant = matches.drop(columns=["DEMO_ID"])
+    applicant = matches.drop(
+        columns=["DEMO_ID"]
+    )
 
     risk_A = predict_risk(
         model_A_bundle,
@@ -175,6 +211,7 @@ def predict_applicant(demo_id: str):
     )
 
     return {
+
         "demo_id": demo_id,
 
         "model_A": {
